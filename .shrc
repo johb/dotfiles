@@ -336,6 +336,23 @@ unixtime_now() {
 	date '+%s'
 }
 
+boot_time() {
+	case "$(uname -s)" in
+		Darwin)
+			date -r "$(sysctl -n kern.boottime |
+				sed -E 's/.*sec = ([0-9]+),.*/\1/')" \
+				'+%Y-%m-%d %H:%M:%S'
+			;;
+		Linux)
+			uptime -s
+			;;
+		*)
+			printf '%s\n' "Unsupported operating system" >&2
+			return 1
+			;;
+	esac
+}
+
 fvim() {
 	SEARCH_ROOT="."
 	if [ -n "$1" ] && [ -d "$1" ]; then

@@ -126,10 +126,10 @@ ssh_agent_load_env
 # 0=running with key; 1=running without key; 2=agent not working
 SSH_AGENT_RUNNING_STATE=$(ssh-add -l >| /dev/null 2>&1; echo $?)
 
-if [ !"$SSH_AUTH_SOCK" ] || [ "$SSH_AGENT_RUN_STATE" = "2" ]; then
+if [ -z "$SSH_AUTH_SOCK" ] || [ "$SSH_AGENT_RUNNING_STATE" = "2" ]; then
 	ssh_agent_start
 	ssh-add
-elif [ "$SSH_AUTH_SOCK" ] && [ "$SSH_AGENT_RUN_STATE" = "1" ]; then
+elif [ "$SSH_AUTH_SOCK" ] && [ "$SSH_AGENT_RUNNING_STATE" = "1" ]; then
 	ssh-add
 fi
 
