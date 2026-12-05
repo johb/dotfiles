@@ -269,6 +269,17 @@ lsssh() {
 		"$HOME/.ssh/config"
 }
 
+# List detailed info about disks and partitions.
+lsdisks() {
+	OS="$(uname -s)"
+
+	if [ "$OS" = "Linux" ]; then
+		lsblk -o name,model,fsuse%,fsused,size,type,fstype,mountpoints
+	else
+		diskutil list
+	fi
+}
+
 # Show info about battery health condition
 battery_health() {
 	if [ "$OS" = "Darwin" ]; then

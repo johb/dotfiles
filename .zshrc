@@ -92,7 +92,7 @@ zsh_kube_context() {
 
 # Evaluate status helpers for every prompt, not only when the shell starts.
 setopt PROMPT_SUBST
-PS1='%B%F{blue}%n@%m%f:%F{cyan}%1~%b%f$(zsh_kube_context)%F{yellow}$(zsh_git_branch)%f
+PS1='%B%F{blue}%n@%m%f:%F{cyan}%~%b%f$(zsh_kube_context)%F{yellow}$(zsh_git_branch)%f
 %(!.#.$) '
 RPROMPT="$returncode"
 # ----------------------------------------------------------------------------
