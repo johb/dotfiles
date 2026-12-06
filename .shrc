@@ -280,6 +280,15 @@ lsdisks() {
 	fi
 }
 
+# List all processes (except kernel threads)
+psa() {
+	OS="$(uname -s)"
+
+	if [ "$OS" = "Linux" ]; then
+		ps axjf | grep -Ev '_ \[.*\]$'
+	fi
+}
+
 # Show info about battery health condition
 battery_health() {
 	if [ "$OS" = "Darwin" ]; then
